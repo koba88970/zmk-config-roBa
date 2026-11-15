@@ -94,6 +94,21 @@
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_LAYER_0";
         };
+
+        /* マウスボタンの「離した」レポートが macOS に届かず、
+           ボタンが押しっぱなしになったときの復帰キー。
+           カーソルは動くのにクリックだけ効かなくなる症状に使う。
+           &macro_release は「離す」イベントだけを送るため、
+           このキーを押してもクリックは発生しない。
+           MOUSE レイヤーの ; に割り当て（' をホールドしたまま ;）。 */
+
+        release_mouse: release_mouse {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "RELEASE_MOUSE";
+            wait-ms = <20>;
+            bindings = <&macro_release &mkp MB1 &mkp MB2 &mkp MB3 &mkp MB4 &mkp MB5>;
+        };
     };
 
     behaviors {
@@ -157,7 +172,7 @@
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                         &trans     &kp C_AC_DESKTOP_SHOW_ALL_WINDOWS  &kp LS(LC(LG(NUMBER_4)))  &trans           &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans     &mo 4      &mkp MB1                           &kp UP_ARROW              &mkp MB2         &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &release_mouse  &mo 4  &mkp MB1                           &kp UP_ARROW              &mkp MB2         &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans     &trans     &kp LEFT_ARROW                     &kp DOWN_ARROW            &kp RIGHT_ARROW  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &kp LG(C)  &kp LG(V)                                                                                &trans
             >;
