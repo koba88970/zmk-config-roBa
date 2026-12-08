@@ -55,12 +55,15 @@
            「相方が来るか」を待って保留され、高速入力でキーが抜ける。
            位置をどこへ移しても、この保留自体は無くならない。
 
-           現在値は 50。100 だとタイピングの途中（直前の非修飾キーから
-           100ms 以内）でコンボがスキップされ、文字（例: vc）が出てしまう。
+           現在値は 30。50 でも高速タイピングの途中でコンボがスキップされ、
+           文字（例: vc）が出てしまう。combo.c は直前の非修飾キーを
+           「押した」時点で last-tapped を記録するため、転がすような
+           高速入力では間隔が 50ms を下回る。
+           100 だと直前の非修飾キーから 100ms 以内でコンボがスキップされていた。
            ・まだコンボが出にくい → さらに下げる
            ・キーが抜ける → 上げる
 
-           timeout-ms = 相方を待つ時間。既定 50 を 30 に短縮してある。
+           timeout-ms = 相方を待つ時間。既定 50 を 40 に短縮してある。
            待つ時間が短いほど、構成キーが詰まりにくい。
            コンボが成立しにくければ 40, 50 と戻す */
 
@@ -68,7 +71,7 @@
             bindings = <&kp MINUS>;
             key-positions = <24 25>;
             layers = <0>;
-            require-prior-idle-ms = <50>;
+            require-prior-idle-ms = <30>;
             timeout-ms = <40>;
         };
 
@@ -76,7 +79,7 @@
             bindings = <&kp QUESTION>;
             key-positions = <30 31>;
             layers = <0>;
-            require-prior-idle-ms = <50>;
+            require-prior-idle-ms = <30>;
             timeout-ms = <40>;
         };
 
@@ -84,7 +87,7 @@
             bindings = <&kp EXCLAMATION>;
             key-positions = <31 32>;
             layers = <0>;
-            require-prior-idle-ms = <50>;
+            require-prior-idle-ms = <30>;
             timeout-ms = <40>;
         };
     };
